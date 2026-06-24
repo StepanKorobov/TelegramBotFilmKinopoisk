@@ -9,7 +9,8 @@ else:
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 KINOPOISK_API_KEY = os.getenv("KINOPOISK_API_KEY")
-URL = "https://api.kinopoisk.dev/v1.4"
+# URL = "https://api.kinopoisk.dev/v1.4"
+URL = "https://api.poiskkino.dev/v1.4"
 HEADERS = {
     'X-API-KEY': KINOPOISK_API_KEY,
     'accept': 'application/json'

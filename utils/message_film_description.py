@@ -1,4 +1,4 @@
-from typing import  List, Dict
+from typing import List, Dict
 
 from utils.misc.move_type_translate import movie_type
 
@@ -59,18 +59,20 @@ def full_film_message(data: Dict, sym_limit: int = 512) -> str:
                    "Год: _{year}_\n" \
                    "Страна: _{countries}_\n\n" \
                    "{description}".format(
-        name_rus=data['name'], name_eng=" ({})".format(data['alternativeName']) if data['alternativeName'] else ".",
-        rating_kinopoisk=data['rating']['kp'], rating_IMDb=data['rating']['imdb'],
-        rating_Themoviedb=data['rating']['filmCritics'],
+        name_rus=data.get("name", "no russian name"),
+        name_eng=" ({})".format(data['alternativeName']) if data['alternativeName'] else ".",
+        rating_kinopoisk=data.get("rating").get("kp"),
+        rating_IMDb=data.get("rating").get("imdb"),
+        rating_Themoviedb=data.get("rating").get("tmdb"),
         type=movie_type(mov_type=data["type"], lang="rus"),
         genre=_genres_film(genre_list=data['genres']),
-        year=data['year'],
+        year=data.get("year"),
         countries=_countries_film(countries_list=data['countries']),
-        description=data['description']
+        description=data.get("description")
     )
 
     if len(message_text) >= sym_limit:
-        message_text = "".join((message_text[0:sym_limit-3], "..."))
+        message_text = "".join((message_text[0:sym_limit - 3], "..."))
 
     return message_text
 
