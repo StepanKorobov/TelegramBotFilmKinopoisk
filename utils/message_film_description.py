@@ -124,8 +124,7 @@ class NotNullPoster(BaseException):
 
 def film_poster(data: Dict):
     # Альтернатива, тут мы сами скачиваем фото.
-    poster = data['poster']['previewUrl']
-    print(data)
+    poster = data.get("poster").get("previewUrl")
 
     response = requests.get(poster, timeout=10)
     response.raise_for_status()
@@ -140,4 +139,4 @@ def film_poster(data: Dict):
     image = BytesIO(response.content)
     image.name = "poster.jpg"
 
-    return image
+    return image, poster

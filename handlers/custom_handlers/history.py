@@ -53,8 +53,8 @@ def history_get_num(message: Message) -> None:
 
         for i_query_result in query_result_list:    # отправляем результаты запроса в чат
             if i_query_result[0] != "None":     # проверяем наличие постера
-                bot.send_photo(chat_id=message.chat.id, photo=i_query_result[0], caption=i_query_result[1], parse_mode="Markdown")
+                bot.send_photo(chat_id=message.chat.id, photo=i_query_result[1], caption=i_query_result[2], parse_mode="Markdown")
             else:   # если постера нет, отправляем обычное сообщение
-                bot.send_message(chat_id=message.chat.id, text=i_query_result[1], parse_mode="Markdown")
+                bot.send_message(chat_id=message.chat.id, text=i_query_result[2], parse_mode="Markdown")
 
         bot.delete_state(user_id=message.from_user.id, chat_id=message.chat.id)

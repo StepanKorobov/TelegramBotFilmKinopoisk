@@ -25,13 +25,14 @@ def random_film(message: Message) -> None:
         if isinstance(response, dict):  # если словарь, значит мы получили ответ от API в функции get_films
             data = response
 
-            poster = message_film_description.film_poster(data=data)  # получаем постер для фильма
+            poster, poster_url = message_film_description.film_poster(data=data)  # получаем постер для фильма
             text = message_film_description.full_film_message(data=data)     # получаем полную информацию о фильме из ответа API
             title = message_film_description.short_film_message(data=data)       # краткая информация о фильме
             title = "".join(("*Команда:* '_random_', краткое описание:\n", title))       # информация для записи в таблицу History
 
-            if poster is not None:  # если постер отсутствует, отправляем обычное сообщение
-                bot.send_photo(chat_id=message.chat.id, photo=poster, caption=text, parse_mode="Markdown", reply_markup=ReplyKeyboardRemove())
+            if poster is not None:  # если постер не отсутствует, отправляем обычное сообщение
+                message = bot.send_photo(chat_id=message.chat.id, photo=poster, caption=text, parse_mode="Markdown", reply_markup=ReplyKeyboardRemove())
+                file_id = message.photo[-1].file_id
             else:
                 poster = "None"    # нужно, что бы при извлечении истории всё было корректно
                 logger.warning("The 'poster' field value is empty")     # записываем информацию об отсутствии постера в лог
@@ -40,10 +41,9 @@ def random_film(message: Message) -> None:
             try:    # отлавливаем ошибки при записи
                 store_data_history(user_id=user_id, title=title)    # записываем описание действия в таблицу History
                 last_history_id = receive_data_history_last(user_id=user_id)    # получаем id последней записи текущего пользователя из History
-                store_data_query_result(history_id=last_history_id, user_id=user_id, poster=poster, text=text)    # записываем результат запроса в QueryResult
+                store_data_query_result(history_id=last_history_id, user_id=user_id, poster_url=poster_url, poster_file_id=file_id, text=text)    # записываем результат запроса в QueryResult
             except Exception as exc:
                 logger.error("{message_err}, type:{type_err}".format(message_err=exc, type_err=type(exc)))    # записываем исключение в лог
-                store_data_query_result(history_id=last_history_id, user_id=user_id, poster="None", text=text)  # записываем результат запроса в QueryResult
         elif (response is None) or (response == 400):     # если API ответил что-то из этого, значит он ничего не нашёл
             bot.send_message(chat_id=message.chat.id, text="К сожалению я ничего не нашёл по вашему фильтру.")
         else:

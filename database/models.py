@@ -48,7 +48,8 @@ class QueryResult(BaseModel):
     query_id = AutoField()
     user_id = IntegerField()
     history_id = ForeignKeyField(History, backref="query_result")
-    poster = CharField()
+    poster_url = CharField()
+    poster_file_id = CharField()
     text = CharField()
 
     class Meta:

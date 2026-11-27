@@ -90,12 +90,13 @@ def search_movie_by_filter(message: Message):
                                                                      type_err=type(exc)))  # записываем исключение в лог
 
             for i, i_film in enumerate(result):
-                poster = message_film_description.film_poster(i_film)  # получаем постер для фильма
+                poster, poster_url = message_film_description.film_poster(i_film)  # получаем постер для фильма
                 text = message_film_description.full_film_message(
                     i_film)  # получаем полную информацию о фильме из ответа API
 
-                if poster is not None:  # если постер отсутствует, отправляем обычное сообщение
-                    bot.send_photo(chat_id=message.chat.id, photo=poster, caption=text, parse_mode="Markdown")
+                if poster is not None:  # если постер не отсутствует, отправляем обычное сообщение
+                    message = bot.send_photo(chat_id=message.chat.id, photo=poster, caption=text, parse_mode="Markdown")
+                    file_id = message.photo[-1].file_id
                 else:
                     poster = "None"  # нужно, что бы при извлечении истории всё было корректно
                     logger.warning(
@@ -103,7 +104,8 @@ def search_movie_by_filter(message: Message):
                     bot.send_message(chat_id=message.chat.id, text=text, parse_mode="Markdown")
 
                 try:
-                    store_data_query_result(history_id=last_history_id, user_id=user_id, poster=poster,
+                    store_data_query_result(history_id=last_history_id, user_id=user_id, poster_url=poster_url,
+                                            poster_file_id=file_id,
                                             text=text)  # записываем результат запроса в QueryResult
                 except Exception as exc:
                     logger.error("{message_err}, type:{type_err}".format(message_err=exc, type_err=type(

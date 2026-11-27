@@ -93,7 +93,7 @@ def receive_data_histories(user_id: int, count_limit: int = 10) -> List[Tuple]:
     return result
 
 
-def store_data_query_result(history_id: int, user_id: int, poster: str, text: str) -> None:
+def store_data_query_result(history_id: int, user_id: int, poster_url: str, poster_file_id, text: str) -> None:
     """
     Функция для записи результатов поиска в QueryResult
 
@@ -102,15 +102,17 @@ def store_data_query_result(history_id: int, user_id: int, poster: str, text: st
     :type: int
     :param user_id: id пользователя в телеграмме
     :type: int
-    :param poster: url постера
+    :param poster_url: url постера
     :type: str
+    :param poster_file_id: file id полученный от телегам
     :param text: текст, который был отправлен пользователю под результатом
     :type: str
     """
     QueryResult.create(
         user_id=user_id,
         history_id=history_id,
-        poster=poster,
+        poster_url=poster_url,
+        poster_file_id=poster_file_id,
         text=text
     )
 
@@ -129,7 +131,7 @@ def receive_data_query_result(user_id: int, history_id: int) -> List:
     if History.get_or_none(History.user_id == user_id):
         history = History.get_or_none(History.history_id == history_id)
         query_result: List = history.query_result.order_by(-QueryResult.query_id).limit(20)
-        result: List[Tuple] = [(i_query_result.poster, i_query_result.text)
+        result: List[Tuple] = [(i_query_result.poster_url, i_query_result.poster_file_id, i_query_result.text)
                                for i_query_result in reversed(query_result)]
 
         return result
