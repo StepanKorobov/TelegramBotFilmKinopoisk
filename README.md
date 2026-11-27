@@ -21,13 +21,20 @@
 
 Нужно создать файл .env в корне проекта.
 
-Указать переменные окружения: telegram токен, ключ API
+Указать переменные окружения: telegram токен, ключ API<br>
+Proxy по желанию
 
 *Пример:*
 
 ```
 BOT_TOKEN = "Ваш токен для бота, полученный от @BotFather"
-KINOPOISK_API_KEY = "Ваш ключ полученный от API по адресу https://kinopoisk.dev/"
+KINOPOISK_API_KEY = "Ваш ключ полученный от API по адресу https://kinopoisk.dev/ https://poiskkino.dev/ либо по инструкции https://github.com/DevCraftClub/KinopoiskDevPHP"
+KINOPOISK_API_URL = "URL API указанный по адресу https://kinopoisk.dev/ (по умолчанию https://api.poiskkino.dev/v1.4)"
+PROXY_TYPE = "Протокол прокси - socks5 либо socks5h"
+PROXY_USERNAME = "Имя пользователя"
+PROXY_PASSWORD = "Пароль"
+PROXY_IP = "IP прокси"
+PROXY_PORT = "Порт прокси"
 ```
 
 ## Функционал
