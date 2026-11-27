@@ -36,7 +36,7 @@ class History(BaseModel):
     """Дочерний класс. Определяет, поля таблицы history"""
     history_id = AutoField()
     user_id = ForeignKeyField(User, backref="stories")
-    created_at = DateTimeField(default=datetime.now())
+    created_at = DateTimeField(default=datetime.now)
     title = CharField()
 
     class Meta:
