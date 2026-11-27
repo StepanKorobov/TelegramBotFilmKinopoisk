@@ -130,7 +130,12 @@ dmypy.json
 .idea/*
 .env
 
+# database
 .db
 *.db
 */*.db
 database/movie_bot.db
+
+# zip
+*.zip
+*/*.zip
