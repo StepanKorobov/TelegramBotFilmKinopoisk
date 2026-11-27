@@ -1,6 +1,8 @@
 from typing import List, Dict
 
 from utils.misc.move_type_translate import movie_type
+from io import BytesIO
+import requests
 
 
 def _genres_film(genre_list: list[dict]) -> str:
@@ -15,7 +17,7 @@ def _genres_film(genre_list: list[dict]) -> str:
     genre_lst = list()
 
     for i_genre in genre_list:
-        genre_lst.append(i_genre['name'])
+        genre_lst.append(i_genre.get("name"))
 
     genre_str = ", ".join(genre_lst)
 
@@ -34,7 +36,7 @@ def _countries_film(countries_list: List[Dict]) -> str:
     countries_lst = list()
 
     for i_countries in countries_list:
-        countries_lst.append(i_countries['name'])
+        countries_lst.append(i_countries.get("name"))
 
     countries_str = ", ".join(countries_lst)
 
@@ -107,15 +109,35 @@ class NotNullPoster(BaseException):
     pass
 
 
-def film_poster(data: Dict) -> str:
-    """
-    Функция для получения постера к фильму
+# def film_poster(data: Dict) -> str:
+#     """
+#     Функция для получения постера к фильму
+#
+#     :param data: словарь содержащий постер (ответ от API)
+#     :type: dict
+#     :return: возвращает строку со ссылкой на постер
+#     :rtype: str
+#     """
+#     poster = data['poster']['previewUrl']
+#
+#     return poster
 
-    :param data: словарь содержащий постер (ответ от API)
-    :type: dict
-    :return: возвращает строку со ссылкой на постер
-    :rtype: str
-    """
+def film_poster(data: Dict):
+    # Альтернатива, тут мы сами скачиваем фото.
     poster = data['poster']['previewUrl']
+    print(data)
 
-    return poster
+    response = requests.get(poster, timeout=10)
+    response.raise_for_status()
+
+    content_type = response.headers.get("Content-Type", "")
+
+    if not content_type.startswith("image/"):
+        raise ValueError(
+            f"URL вернул не изображение: {content_type}"
+        )
+
+    image = BytesIO(response.content)
+    image.name = "poster.jpg"
+
+    return image
